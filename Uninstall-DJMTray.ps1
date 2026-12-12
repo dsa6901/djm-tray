@@ -6,7 +6,7 @@ try {
     Start-Sleep -Seconds 1
     $dir = Join-Path $env:ProgramData "DJM"
     Remove-Item -Recurse -Force $dir
-    if ((Test-Path $dir) -or (Get-ScheduledTask -TaskName "DJMTray")) {
+    if ((Test-Path $dir) -or (Get-ScheduledTask -TaskName "DJMTray" -ErrorAction SilentlyContinue)) {
         "ERREUR : desinstallation incomplete"
         exit 1
     }
